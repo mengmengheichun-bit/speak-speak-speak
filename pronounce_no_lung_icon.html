@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Âm Rung & Không Rung - Luyện Phát Âm Tiếng Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Nunito+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f8fc;
+    --bg-soft: #eef6ff;
+    --surface: #ffffff;
+    --surface2: #f0f7ff;
+    --surface3: #f8fbff;
+    --border: #d8e6f2;
+    --border-strong: #b8cfe2;
+    --voiced: #0f9f82;
+    --voiced-dim: #dff7ef;
+    --voiced-glow: rgba(15,159,130,0.12);
+    --voiceless: #2563eb;
+    --voiceless-dim: #e2ecff;
+    --voiceless-glow: rgba(37,99,235,0.12);
+    --accent: #f59e0b;
+    --accent-soft: #fff3d8;
+    --text: #1f2937;
+    --text-dim: #6b7280;
+    --text-mid: #475569;
+    --radius: 18px;
+    --shadow-sm: 0 4px 14px rgba(30, 64, 175, 0.06);
+    --shadow-md: 0 14px 35px rgba(30, 64, 175, 0.10);
+    --shadow-lg: 0 22px 60px rgba(30, 64, 175, 0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(37,99,235,0.14), transparent 34rem),
+      radial-gradient(circle at top right, rgba(15,159,130,0.13), transparent 30rem),
+      linear-gradient(180deg, #f7fbff 0%, #f5f8fc 46%, #f8fafc 100%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 16px;
+  }
+
+  button, input, select, textarea { font: inherit; }
+
+  button:focus-visible {
+    outline: 3px solid rgba(245,158,11,0.45);
+    outline-offset: 3px;
+  }
+
+  /* Header */
+  .header {
+    max-width: 1180px;
+    margin: 26px auto 0;
+    padding: 30px 34px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,0.94), rgba(239,246,255,0.92)),
+      linear-gradient(135deg, rgba(37,99,235,0.18), rgba(15,159,130,0.16));
+    border: 1px solid rgba(216,230,242,0.9);
+    border-radius: 28px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: 'IPA';
+    position: absolute;
+    right: 34px;
+    top: 12px;
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    font-weight: 750;
+    line-height: 1;
+    color: rgba(37,99,235,0.07);
+    pointer-events: none;
+  }
+
+  .logo {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.7rem, 4vw, 3.2rem);
+    letter-spacing: -0.3px;
+    line-height: 1.08;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo span:first-child {
+    color: var(--voiceless);
+    background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .logo span:last-child {
+    color: var(--voiced);
+    background: linear-gradient(90deg, #0f9f82, #22c55e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .subtitle {
+    width: fit-content;
+    font-size: 0.82rem;
+    color: #40566d;
+    margin-top: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    font-weight: 650;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Tab bar */
+  .tab-bar {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    max-width: 1180px;
+    margin: 18px auto 0;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 12px;
+    z-index: 20;
+  }
+
+  .tab-btn {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 650;
+    padding: 13px 26px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    border-radius: 15px;
+    transition: all 0.22s ease;
+    letter-spacing: 0.2px;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tab-btn:hover {
+    color: var(--voiceless);
+    background: var(--surface2);
+    border-color: var(--border);
+    transform: translateY(-1px);
+  }
+
+  .tab-btn.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--voiceless), #38bdf8);
+    border-color: rgba(37,99,235,0.25);
+    box-shadow: 0 10px 22px rgba(37,99,235,0.22);
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ===== THEORY TAB ===== */
+  .theory-wrap,
+  .practice-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .theory-intro {
+    background: linear-gradient(135deg, #ffffff 0%, #eef7ff 100%);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 30px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 26px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .theory-intro-icon {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    line-height: 1;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .theory-intro h2 {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 750;
+    margin-bottom: 10px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .theory-intro p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+    max-width: 880px;
+  }
+
+  .tip-box {
+    background: var(--accent-soft);
+    border: 1px solid rgba(245,158,11,0.28);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: #9a5b00;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.55;
+  }
+
+  /* Sound pair overview */
+  .pair-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .pair-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pair-card:hover {
+    border-color: rgba(37,99,235,0.35);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    background: #ffffff;
+  }
+
+  .pair-symbols {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 128px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #f8fbff, #eef6ff);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+  }
+
+  .pair-symbols .voiceless-sym { color: var(--voiceless); }
+  .pair-symbols .sep { color: var(--text-dim); font-size: 1rem; }
+  .pair-symbols .voiced-sym { color: var(--voiced); }
+
+  .pair-info { flex: 1; min-width: 0; }
+  .pair-info .pair-label {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .pair-info .pair-examples {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* Theory detail section */
+  .theory-section {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .theory-section-header {
+    padding: 22px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.2s ease;
+  }
+
+  .theory-section-header:hover { background: #f5faff; }
+
+  .theory-section-header .section-title {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-weight: 750;
+  }
+
+  .badge-voiceless { background: var(--voiceless-dim); color: var(--voiceless); }
+  .badge-voiced { background: var(--voiced-dim); color: var(--voiced); }
+
+  .chevron {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    transition: transform 0.2s ease;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .theory-section.open .chevron { transform: rotate(180deg); }
+
+  .theory-section-body {
+    display: none;
+    padding: 0 24px 26px;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  }
+
+  .theory-section.open .theory-section-body { display: block; }
+
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .sound-detail {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 22px rgba(30,64,175,0.05);
+  }
+
+  .sound-detail.voiceless { border-top: 5px solid var(--voiceless); }
+  .sound-detail.voiced { border-top: 5px solid var(--voiced); }
+
+  .sound-detail h4 {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 750;
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+  }
+
+  .sound-detail.voiceless h4 { color: var(--voiceless); }
+  .sound-detail.voiced h4 { color: var(--voiced); }
+
+  .sound-detail ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .sound-detail ul li {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    padding: 6px 0 6px 24px;
+    position: relative;
+  }
+
+  .sound-detail ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--voiced);
+    font-weight: 750;
+  }
+
+  .word-row-mini {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .word-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.86rem;
+    color: var(--text);
+    font-weight: 650;
+  }
+
+  .word-chip .ipa { color: var(--text-dim); font-size: 0.78rem; margin-left: 4px; font-weight: 500; }
+
+  /* Tip row */
+  .tip-row {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border-radius: 16px;
+    font-size: 0.94rem;
+    color: #8a5400;
+    border-left: 5px solid var(--accent);
+    line-height: 1.6;
+  }
+
+  /* ===== PRACTICE TAB ===== */
+  .practice-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: rgba(255,255,255,0.88);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .practice-selector label {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-right: 6px;
+  }
+
+  .pair-pill {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 750;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(30,64,175,0.04);
+  }
+
+  .pair-pill:hover {
+    border-color: rgba(245,158,11,0.55);
+    color: #9a5b00;
+    background: #fffaf0;
+    transform: translateY(-1px);
+  }
+  .pair-pill.active {
+    background: linear-gradient(135deg, var(--accent), #fbbf24);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(245,158,11,0.22);
+  }
+
+
+  .speech-helper {
+    margin: -12px 0 26px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .speech-helper-text {
+    color: var(--text-mid);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .speech-helper-text strong {
+    color: var(--text);
+  }
+
+  .speech-mode-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .speech-mode-btn {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 750;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #f8fbff;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .speech-mode-btn:hover {
+    border-color: rgba(37,99,235,0.35);
+    color: var(--voiceless);
+    background: var(--voiceless-dim);
+  }
+
+  .speech-mode-btn.active {
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 10px 20px rgba(37,99,235,0.18);
+  }
+
+  /* Mode toggle */
+  .mode-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    align-items: center;
+  }
+
+  .mode-toggle label {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-right: 6px;
+  }
+
+  .mode-btn {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.88rem;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .mode-btn.active { background: var(--voiceless-dim); border-color: rgba(37,99,235,0.35); color: var(--voiceless); font-weight: 650; }
+  .mode-btn:last-child.active { border-color: rgba(15,159,130,0.35); color: var(--voiced); background: var(--voiced-dim); }
+
+  /* Practice columns */
+  .practice-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .practice-col {
+    background: rgba(255,255,255,0.95);
+    border-radius: 26px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .practice-col-header {
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .practice-col.voiceless .practice-col-header { background: linear-gradient(135deg, var(--voiceless-dim), #f8fbff); }
+  .practice-col.voiced .practice-col-header { background: linear-gradient(135deg, var(--voiced-dim), #f8fffb); }
+
+  .col-symbol {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 2.15rem;
+    font-weight: 750;
+    min-width: 76px;
+    height: 64px;
+    border-radius: 19px;
+    background: rgba(255,255,255,0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.85);
+  }
+
+  .practice-col.voiceless .col-symbol { color: var(--voiceless); }
+  .practice-col.voiced .col-symbol { color: var(--voiced); }
+
+  .col-label {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .practice-col.voiceless .col-label { color: var(--voiceless); }
+  .practice-col.voiced .col-label { color: var(--voiced); }
+
+  .col-tip {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* Word items in practice */
+  .word-list { padding: 16px; }
+
+  .word-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: 18px;
+    margin-bottom: 9px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    cursor: default;
+    background: #ffffff;
+  }
+
+  .word-item:hover {
+    background: var(--surface3);
+    border-color: var(--border);
+    transform: translateX(2px);
+    box-shadow: 0 8px 18px rgba(30,64,175,0.06);
+  }
+
+  .play-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    font-weight: 750;
+  }
+
+  .play-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .play-btn:hover::after { opacity: 1; }
+  .play-btn:active { transform: scale(0.92); }
+
+  .play-btn.playing {
+    animation: pulse-ring 0.8s ease infinite;
+  }
+
+  .practice-col.voiceless .play-btn {
+    background: var(--voiceless-dim);
+    color: var(--voiceless);
+  }
+
+  .practice-col.voiceless .play-btn::after { background: rgba(37,99,235,0.14); }
+
+  .practice-col.voiced .play-btn {
+    background: var(--voiced-dim);
+    color: var(--voiced);
+  }
+
+  .practice-col.voiced .play-btn::after { background: rgba(15,159,130,0.14); }
+
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(37,99,235,0.35); }
+    70% { box-shadow: 0 0 0 10px rgba(37,99,235,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+  }
+
+  .practice-col.voiced .play-btn.playing {
+    animation: pulse-ring-green 0.8s ease infinite;
+  }
+
+  @keyframes pulse-ring-green {
+    0% { box-shadow: 0 0 0 0 rgba(15,159,130,0.34); }
+    70% { box-shadow: 0 0 0 10px rgba(15,159,130,0); }
+    100% { box-shadow: 0 0 0 0 rgba(15,159,130,0); }
+  }
+
+  .word-text { flex: 1; min-width: 0; }
+  .word-english {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: var(--text);
+  }
+
+  .word-ipa {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin-top: 3px;
+  }
+
+  .word-meaning {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    text-align: right;
+    max-width: 108px;
+    line-height: 1.35;
+    font-weight: 650;
+  }
+
+  /* Sentence practice */
+  .sentence-section {
+    margin-top: 34px;
+  }
+
+  .sentence-section-title {
+    font-family: 'Nunito Sans', 'Noto Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sentence-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .sentence-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sentence-card {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sentence-card:hover {
+    border-color: var(--border-strong);
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .sentence-play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,158,11,0.35);
+    background: var(--accent-soft);
+    color: #b45309;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-weight: 750;
+  }
+
+  .sentence-play-btn:hover {
+    background: #ffecbd;
+    border-color: var(--accent);
+    transform: scale(1.04);
+  }
+
+  .sentence-play-btn.playing {
+    background: #ffecbd;
+    border-color: var(--accent);
+    animation: pulse-amber 0.8s ease infinite;
+  }
+
+  @keyframes pulse-amber {
+    0% { box-shadow: 0 0 0 0 rgba(245,158,11,0.35); }
+    70% { box-shadow: 0 0 0 10px rgba(245,158,11,0); }
+    100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+  }
+
+  .sentence-content { flex: 1; min-width: 0; }
+
+  .sentence-english {
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 6px;
+  }
+
+  .sentence-ipa {
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  .sentence-type {
+    font-size: 0.73rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .type-voiceless { background: var(--voiceless-dim); color: var(--voiceless); }
+  .type-voiced { background: var(--voiced-dim); color: var(--voiced); }
+  .type-mixed { background: var(--accent-soft); color: #b45309; }
+
+  /* Loading state */
+  .loading-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  /* TTS status bar */
+  .tts-bar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+    white-space: nowrap;
+    max-width: calc(100vw - 28px);
+  }
+
+  .tts-bar.visible { transform: translateX(-50%) translateY(0); }
+
+  .tts-bar .tts-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1s ease infinite;
+    flex: 0 0 auto;
+  }
+
+  #tts-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .header, .tab-bar { margin-left: 16px; margin-right: 16px; }
+    .pair-overview,
+    .theory-grid,
+    .practice-columns { grid-template-columns: 1fr; }
+    .pair-card { align-items: flex-start; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .header { padding: 24px 20px; border-radius: 22px; }
+    .header::before { right: 16px; top: 18px; }
+    .subtitle { font-size: 0.72rem; letter-spacing: 1.2px; }
+    .tab-bar {
+      overflow-x: auto;
+      padding: 10px;
+      border-radius: 18px;
+      top: 8px;
+    }
+    .tab-btn { padding: 11px 18px; font-size: 0.88rem; white-space: nowrap; }
+    .theory-wrap, .practice-wrap { padding-left: 16px; padding-right: 16px; }
+    .theory-intro { flex-direction: column; gap: 16px; padding: 22px; border-radius: 22px; }
+    .theory-intro-icon { width: 58px; height: 58px; font-size: 2rem; }
+    .pair-card { flex-direction: column; }
+    .pair-symbols { width: 100%; justify-content: flex-start; min-width: 0; }
+    .theory-section-header { padding: 18px; }
+    .theory-section-body { padding: 0 18px 20px; }
+    .sound-detail { padding: 18px; }
+    .practice-selector { border-radius: 20px; }
+    .speech-helper { flex-direction: column; margin-top: -10px; }
+    .speech-mode-buttons { justify-content: flex-start; }
+    .practice-col-header { padding: 18px; }
+    .word-item { align-items: flex-start; }
+    .word-meaning { max-width: 86px; }
+    .sentence-card { flex-wrap: wrap; }
+    .sentence-content { flex-basis: calc(100% - 58px); }
+    .sentence-type { margin-left: 58px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo"><span>Không Rung</span> <span style="color:var(--text-dim);font-weight:300;">·</span> <span>Rung</span></div>
+  <div class="subtitle">Voiced & Voiceless Sounds — IELTS Speaking</div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('theory', this)">📖 Lý thuyết</button>
+  <button class="tab-btn" onclick="switchTab('practice', this)">🎤 Luyện tập</button>
+</div>
+
+<!-- ===== THEORY PANEL ===== -->
+<div id="panel-theory" class="panel active">
+  <div class="theory-wrap">
+
+    <div class="theory-intro">
+      <div>
+        <h2>Dây thanh quản — chìa khóa để phân biệt</h2>
+        <p>Tiếng Anh có 8 cặp phụ âm dùng cùng vị trí miệng và lưỡi, nhưng khác nhau ở một điểm duy nhất: dây thanh quản có rung hay không. Âm rung (voiced) làm cổ họng rung khi bạn phát âm; âm không rung (voiceless) chỉ có hơi thoát ra.</p>
+        <div class="tip-box">✋ Mẹo kiểm tra: đặt hai ngón tay lên cổ họng trong khi phát âm. Cổ rung = âm rung. Chỉ có gió = âm không rung.</div>
+      </div>
+    </div>
+
+    <!-- Pair overview grid -->
+    <div class="pair-overview">
+      <div class="pair-card" onclick="openSection('sec-pb')">
+        <div class="pair-symbols"><span class="voiceless-sym">/p/</span><span class="sep">·</span><span class="voiced-sym">/b/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 1 — Hai môi</div><div class="pair-examples">pen · paper · park &nbsp;|&nbsp; ben · baby · bag</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-td')">
+        <div class="pair-symbols"><span class="voiceless-sym">/t/</span><span class="sep">·</span><span class="voiced-sym">/d/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 2 — Nướu răng trên</div><div class="pair-examples">tea · ten · time &nbsp;|&nbsp; day · dog · door</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-kg')">
+        <div class="pair-symbols"><span class="voiceless-sym">/k/</span><span class="sep">·</span><span class="voiced-sym">/g/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 3 — Vòm mềm</div><div class="pair-examples">cat · key · cake &nbsp;|&nbsp; go · game · green</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-fv')">
+        <div class="pair-symbols"><span class="voiceless-sym">/f/</span><span class="sep">·</span><span class="voiced-sym">/v/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 4 — Răng + Môi</div><div class="pair-examples">fan · food · fish &nbsp;|&nbsp; van · very · voice</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-thd')">
+        <div class="pair-symbols"><span class="voiceless-sym">/θ/</span><span class="sep">·</span><span class="voiced-sym">/ð/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 5 — TH sounds</div><div class="pair-examples">think · three · thank &nbsp;|&nbsp; this · they · mother</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-sz')">
+        <div class="pair-symbols"><span class="voiceless-sym">/s/</span><span class="sep">·</span><span class="voiced-sym">/z/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 6 — Nướu răng trên</div><div class="pair-examples">see · sun · rice &nbsp;|&nbsp; zoo · zero · rise</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-shzh')">
+        <div class="pair-symbols"><span class="voiceless-sym">/ʃ/</span><span class="sep">·</span><span class="voiced-sym">/ʒ/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 7 — SH / ZH</div><div class="pair-examples">she · ship · shoe &nbsp;|&nbsp; vision · measure</div></div>
+      </div>
+      <div class="pair-card" onclick="openSection('sec-ch')">
+        <div class="pair-symbols"><span class="voiceless-sym">/tʃ/</span><span class="sep">·</span><span class="voiced-sym">/dʒ/</span></div>
+        <div class="pair-info"><div class="pair-label">Cặp 8 — Âm kép</div><div class="pair-examples">chair · cheap · watch &nbsp;|&nbsp; job · jeans · judge</div></div>
+      </div>
+    </div>
+
+    <!-- Accordion sections -->
+    <div id="sec-pb" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-pb')">
+        <div class="section-title">
+          Cặp 1: <span class="badge-voiceless section-badge">/p/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/b/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: hai môi mím chặt</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Đặt tay trước miệng: /p/ có hơi bật mạnh ra; /b/ dùng cùng vị trí môi nhưng cổ họng rung và hơi nhẹ hơn.</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/p/ — Không rung</h4>
+            <ul>
+              <li>Hai môi mím chặt để chặn hơi hoàn toàn</li>
+              <li>Lưỡi để tự nhiên, không chạm răng hay vòm miệng</li>
+              <li>Nén hơi sau hai môi, bật môi ra nhanh</li>
+              <li>Khi đứng đầu từ (pen, park), /p/ có hơi bật mạnh rõ hơn tiếng Việt</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">pen <span class="ipa">/pen/</span></span>
+              <span class="word-chip">paper <span class="ipa">/ˈpeɪpər/</span></span>
+              <span class="word-chip">park <span class="ipa">/pɑːrk/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/b/ — Rung</h4>
+            <ul>
+              <li>Hai môi vẫn mím chặt giống /p/</li>
+              <li>Bắt đầu rung cổ họng trước hoặc ngay khi môi mở</li>
+              <li>Bật môi ra nhẹ hơn /p/, không đẩy hơi quá mạnh</li>
+              <li>Giữ âm ngắn, rõ, có tiếng giọng từ cổ họng</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">ben <span class="ipa">/ben/</span></span>
+              <span class="word-chip">baby <span class="ipa">/ˈbeɪbi/</span></span>
+              <span class="word-chip">bag <span class="ipa">/bæɡ/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-td" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-td')">
+        <div class="section-title">
+          Cặp 2: <span class="badge-voiceless section-badge">/t/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/d/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: đầu lưỡi ở nướu sau răng trên</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Đầu lưỡi chạm nướu ngay sau răng cửa trên. /t/ bật hơi rõ; /d/ nhẹ hơn và có rung cổ.</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/t/ — Không rung</h4>
+            <ul>
+              <li>Đầu lưỡi chạm vùng nướu ngay sau răng cửa trên</li>
+              <li>Hai bên lưỡi hơi áp vào răng hàm để hơi không thoát hai bên</li>
+              <li>Nén hơi sau đầu lưỡi, hạ lưỡi xuống nhanh</li>
+              <li>Khi đứng đầu từ (tea, ten, time), /t/ bật hơi rõ hơn tiếng Việt</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">tea <span class="ipa">/tiː/</span></span>
+              <span class="word-chip">ten <span class="ipa">/ten/</span></span>
+              <span class="word-chip">time <span class="ipa">/taɪm/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/d/ — Rung</h4>
+            <ul>
+              <li>Đầu lưỡi đặt đúng vị trí như /t/: chạm nướu sau răng trên</li>
+              <li>Nén hơi nhẹ sau đầu lưỡi</li>
+              <li>Bật đầu lưỡi xuống và đồng thời rung cổ họng</li>
+              <li>Không đẩy hơi quá mạnh; âm /d/ cần tiếng giọng rõ</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">day <span class="ipa">/deɪ/</span></span>
+              <span class="word-chip">dog <span class="ipa">/dɔːɡ/</span></span>
+              <span class="word-chip">door <span class="ipa">/dɔːr/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-kg" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-kg')">
+        <div class="section-title">
+          Cặp 3: <span class="badge-voiceless section-badge">/k/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/g/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: phần sau lưỡi ở vòm mềm</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Phần sau lưỡi nâng lên chạm vòm mềm. /k/ bật hơi; /g/ dùng giọng và cổ họng rung.</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/k/ — Không rung</h4>
+            <ul>
+              <li>Nâng phần sau lưỡi chạm vòm mềm phía sau miệng</li>
+              <li>Đầu lưỡi để thấp và thoải mái; không dùng đầu lưỡi</li>
+              <li>Nén hơi ở phía sau miệng, hạ lưỡi xuống nhanh</li>
+              <li>Khi đứng đầu từ (cat, key), /k/ có hơi bật rõ</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">cat <span class="ipa">/kæt/</span></span>
+              <span class="word-chip">key <span class="ipa">/kiː/</span></span>
+              <span class="word-chip">cake <span class="ipa">/keɪk/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/g/ — Rung</h4>
+            <ul>
+              <li>Phần sau lưỡi chạm vòm mềm giống /k/</li>
+              <li>Nén hơi nhẹ ở phía sau miệng</li>
+              <li>Hạ lưỡi xuống và rung cổ họng cùng lúc</li>
+              <li>Âm /g/ mềm hơn /k/ vì hơi không bật mạnh bằng</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">go <span class="ipa">/ɡoʊ/</span></span>
+              <span class="word-chip">game <span class="ipa">/ɡeɪm/</span></span>
+              <span class="word-chip">green <span class="ipa">/ɡriːn/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-fv" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-fv')">
+        <div class="section-title">
+          Cặp 4: <span class="badge-voiceless section-badge">/f/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/v/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: răng trên + môi dưới</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Răng trên chạm nhẹ môi dưới. /f/ chỉ có tiếng gió; /v/ giữ cùng vị trí nhưng thêm rung cổ. Đừng đọc /v/ như "vờ" tiếng Việt — cần có ma sát răng-môi.</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/f/ — Không rung</h4>
+            <ul>
+              <li>Răng cửa trên chạm nhẹ vào môi dưới; không cắn mạnh</li>
+              <li>Tạo khe nhỏ giữa răng và môi để hơi đi qua</li>
+              <li>Không nén rồi bật; chỉ thổi hơi liên tục /ffff/</li>
+              <li>Cổ họng không rung, chỉ nghe tiếng gió</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">fan <span class="ipa">/fæn/</span></span>
+              <span class="word-chip">food <span class="ipa">/fuːd/</span></span>
+              <span class="word-chip">fish <span class="ipa">/fɪʃ/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/v/ — Rung</h4>
+            <ul>
+              <li>Giữ răng trên chạm nhẹ môi dưới giống /f/</li>
+              <li>Cho hơi đi qua khe nhỏ giữa răng và môi</li>
+              <li>Bật giọng trong cổ họng để tạo rung /vvvv/</li>
+              <li>Đừng đọc /v/ như âm "vờ" tiếng Việt; cần ma sát răng-môi</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">van <span class="ipa">/væn/</span></span>
+              <span class="word-chip">very <span class="ipa">/ˈveri/</span></span>
+              <span class="word-chip">voice <span class="ipa">/vɔɪs/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-thd" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-thd')">
+        <div class="section-title">
+          Cặp 5: <span class="badge-voiceless section-badge">/θ/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/ð/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: đầu lưỡi giữa hai hàm răng</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Đưa đầu lưỡi ra giữa hai răng, lộ rất ít. /θ/ chỉ thổi hơi; /ð/ thổi hơi và rung cổ. Đừng đọc "think" thành "sink" hay "tink".</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/θ/ — Không rung</h4>
+            <ul>
+              <li>Đưa đầu lưỡi ra giữa hai hàm răng, lộ ra rất ít</li>
+              <li>Răng giữ lưỡi nhẹ, không cắn chặt</li>
+              <li>Thổi hơi qua khe giữa lưỡi và răng</li>
+              <li>Không đọc thành /s/ hoặc /t/</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">think <span class="ipa">/θɪŋk/</span></span>
+              <span class="word-chip">three <span class="ipa">/θriː/</span></span>
+              <span class="word-chip">thank <span class="ipa">/θæŋk/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/ð/ — Rung</h4>
+            <ul>
+              <li>Đầu lưỡi vẫn đặt giữa hai hàm răng giống /θ/</li>
+              <li>Cho hơi đi qua khe giữa lưỡi và răng</li>
+              <li>Rung cổ họng cùng lúc để tạo âm /ð/</li>
+              <li>Đừng đọc "this" thành "dis"; cần để lưỡi ra giữa răng</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">this <span class="ipa">/ðɪs/</span></span>
+              <span class="word-chip">they <span class="ipa">/ðeɪ/</span></span>
+              <span class="word-chip">mother <span class="ipa">/ˈmʌðər/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-sz" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-sz')">
+        <div class="section-title">
+          Cặp 6: <span class="badge-voiceless section-badge">/s/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/z/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: đầu lưỡi gần nướu răng trên</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Lưỡi gần nướu sau răng trên, tạo khe nhỏ. /s/ như tiếng rắn (chỉ hơi); /z/ như tiếng ong (có rung).</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/s/ — Không rung</h4>
+            <ul>
+              <li>Đầu lưỡi gần nướu sau răng trên nhưng không chạm hẳn</li>
+              <li>Hai bên lưỡi hơi nâng lên để tạo khe hẹp ở giữa</li>
+              <li>Đẩy hơi qua khe hẹp để tạo tiếng /ssss/</li>
+              <li>Cổ họng không rung; chỉ có tiếng gió</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">see <span class="ipa">/siː/</span></span>
+              <span class="word-chip">sun <span class="ipa">/sʌn/</span></span>
+              <span class="word-chip">rice <span class="ipa">/raɪs/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/z/ — Rung</h4>
+            <ul>
+              <li>Giữ lưỡi cùng vị trí như /s/</li>
+              <li>Đẩy hơi qua khe hẹp ở giữa lưỡi và nướu</li>
+              <li>Rung cổ họng để tạo âm /zzzz/</li>
+              <li>Âm /z/ phải có tiếng giọng; nếu không rung sẽ thành /s/</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">zoo <span class="ipa">/zuː/</span></span>
+              <span class="word-chip">zero <span class="ipa">/ˈzɪroʊ/</span></span>
+              <span class="word-chip">rise <span class="ipa">/raɪz/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-shzh" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-shzh')">
+        <div class="section-title">
+          Cặp 7: <span class="badge-voiceless section-badge">/ʃ/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/ʒ/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Vị trí: môi tròn, lưỡi nâng gần giữa vòm</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">Môi hơi tròn, lưỡi nâng gần giữa vòm miệng. /ʃ/ là "shhh"; /ʒ/ giống âm giữa trong "television" hay "vision".</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/ʃ/ — Không rung</h4>
+            <ul>
+              <li>Nâng phần trước-giữa lưỡi lên gần vòm miệng</li>
+              <li>Đầu lưỡi không chạm răng; lưỡi hơi lùi vào trong</li>
+              <li>Môi hơi tròn và đưa nhẹ ra phía trước</li>
+              <li>Thổi hơi qua khe để tạo âm "shhh"; cổ không rung</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">she <span class="ipa">/ʃiː/</span></span>
+              <span class="word-chip">ship <span class="ipa">/ʃɪp/</span></span>
+              <span class="word-chip">shoe <span class="ipa">/ʃuː/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/ʒ/ — Rung</h4>
+            <ul>
+              <li>Giữ lưỡi và môi giống /ʃ/</li>
+              <li>Cho hơi đi qua khe giữa lưỡi và vòm miệng</li>
+              <li>Rung cổ họng để tạo âm /ʒ/</li>
+              <li>Xuất hiện trong: vision, measure, pleasure, usual</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">vision <span class="ipa">/ˈvɪʒən/</span></span>
+              <span class="word-chip">measure <span class="ipa">/ˈmeʒər/</span></span>
+              <span class="word-chip">usual <span class="ipa">/ˈjuːʒuəl/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sec-ch" class="theory-section">
+      <div class="theory-section-header" onclick="toggleSection('sec-ch')">
+        <div class="section-title">
+          Cặp 8: <span class="badge-voiceless section-badge">/tʃ/ không rung</span> &nbsp;—&nbsp; <span class="badge-voiced section-badge">/dʒ/ rung</span>
+          &nbsp; <span style="color:var(--text-dim);font-size:0.78rem;font-weight:400;">Âm kép — chặn rồi xì</span>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="theory-section-body">
+        <div class="tip-row">/tʃ/ = chặn như /t/ rồi xì ra /ʃ/. &nbsp;/dʒ/ = chặn như /d/ rồi xì ra /ʒ/ và rung cổ họng.</div>
+        <div class="theory-grid">
+          <div class="sound-detail voiceless">
+            <h4>/tʃ/ — Không rung</h4>
+            <ul>
+              <li>Đầu lưỡi chạm nướu sau răng trên giống /t/</li>
+              <li>Nén hơi phía sau đầu lưỡi trong thời gian rất ngắn</li>
+              <li>Thả lưỡi ra và chuyển nhanh sang vị trí /ʃ/</li>
+              <li>Môi hơi tròn; âm đi ra như "ch" trong chair</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">chair <span class="ipa">/tʃer/</span></span>
+              <span class="word-chip">cheap <span class="ipa">/tʃiːp/</span></span>
+              <span class="word-chip">watch <span class="ipa">/wɑːtʃ/</span></span>
+            </div>
+          </div>
+          <div class="sound-detail voiced">
+            <h4>/dʒ/ — Rung</h4>
+            <ul>
+              <li>Đầu lưỡi chạm nướu sau răng trên giống /d/</li>
+              <li>Nén hơi nhẹ sau đầu lưỡi</li>
+              <li>Thả ra thành âm /ʒ/ và rung cổ họng</li>
+              <li>Nghe như "j" trong job hoặc "g" trong giant</li>
+            </ul>
+            <div class="word-row-mini">
+              <span class="word-chip">job <span class="ipa">/dʒɑːb/</span></span>
+              <span class="word-chip">jeans <span class="ipa">/dʒiːnz/</span></span>
+              <span class="word-chip">judge <span class="ipa">/dʒʌdʒ/</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== PRACTICE PANEL ===== -->
+<div id="panel-practice" class="panel">
+  <div class="practice-wrap">
+
+    <div class="practice-selector">
+      <label>Cặp âm:</label>
+      <button class="pair-pill active" onclick="selectPair('pb', this)">/p/ - /b/</button>
+      <button class="pair-pill" onclick="selectPair('td', this)">/t/ - /d/</button>
+      <button class="pair-pill" onclick="selectPair('kg', this)">/k/ - /g/</button>
+      <button class="pair-pill" onclick="selectPair('fv', this)">/f/ - /v/</button>
+      <button class="pair-pill" onclick="selectPair('thd', this)">/θ/ - /ð/</button>
+      <button class="pair-pill" onclick="selectPair('sz', this)">/s/ - /z/</button>
+      <button class="pair-pill" onclick="selectPair('shzh', this)">/ʃ/ - /ʒ/</button>
+      <button class="pair-pill" onclick="selectPair('ch', this)">/tʃ/ - /dʒ/</button>
+    </div>
+
+    <div class="speech-helper">
+      <div class="speech-helper-text">
+        <strong>Chế độ nghe từ:</strong> nếu âm cuối như /k/, /p/, /t/ nghe quá nhẹ, chọn “Chậm rõ âm cuối”. Web sẽ đọc từ đó rồi nối với “again” để âm cuối bật ra rõ hơn.
+      </div>
+      <div class="speech-mode-buttons">
+        <button class="speech-mode-btn active" onclick="setSpeechMode('natural', this)">Tự nhiên</button>
+        <button class="speech-mode-btn" onclick="setSpeechMode('clearFinal', this)">Chậm rõ âm cuối</button>
+      </div>
+    </div>
+
+    <div id="practice-content"></div>
+
+  </div>
+</div>
+
+<!-- TTS Status bar -->
+<div class="tts-bar" id="tts-bar">
+  <div class="tts-dot"></div>
+  <span id="tts-text">Đang phát âm...</span>
+</div>
+
+<script>
+// =====================
+// DATA
+// =====================
+const pairData = {
+  pb: {
+    voiceless: { symbol: '/p/', label: 'KHÔNG RUNG', tip: 'Hơi bật mạnh ra tay đặt trước miệng', words: [
+      { w: 'people', ipa: '/ˈpiːpəl/', m: 'con người' },
+      { w: 'problem', ipa: '/ˈprɑːbləm/', m: 'vấn đề' },
+      { w: 'place', ipa: '/pleɪs/', m: 'nơi chốn' },
+      { w: 'public', ipa: '/ˈpʌblɪk/', m: 'công cộng' },
+      { w: 'purpose', ipa: '/ˈpɝːpəs/', m: 'mục đích' },
+      { w: 'popular', ipa: '/ˈpɑːpjələr/', m: 'phổ biến' },
+      { w: 'opportunity', ipa: '/ˌɑːpərˈtuːnəti/', m: 'cơ hội' },
+      { w: 'improve', ipa: '/ɪmˈpruːv/', m: 'cải thiện' },
+      { w: 'support', ipa: '/səˈpɔːrt/', m: 'hỗ trợ' },
+      { w: 'topic', ipa: '/ˈtɑːpɪk/', m: 'chủ đề' },
+    ]},
+    voiced: { symbol: '/b/', label: 'RUNG', tip: 'Đặt tay lên cổ — phải cảm nhận được rung', words: [
+      { w: 'benefit', ipa: '/ˈbenəfɪt/', m: 'lợi ích' },
+      { w: 'balance', ipa: '/ˈbæləns/', m: 'sự cân bằng' },
+      { w: 'business', ipa: '/ˈbɪznəs/', m: 'kinh doanh' },
+      { w: 'job', ipa: '/dʒɑːb/', m: 'công việc' },
+      { w: 'ability', ipa: '/əˈbɪləti/', m: 'khả năng' },
+      { w: 'believe', ipa: '/bɪˈliːv/', m: 'tin rằng' },
+      { w: 'better', ipa: '/ˈbetər/', m: 'tốt hơn' },
+      { w: 'build', ipa: '/bɪld/', m: 'xây dựng' },
+      { w: 'background', ipa: '/ˈbækɡraʊnd/', m: 'nền tảng' },
+      { w: 'describe', ipa: '/dɪˈskraɪb/', m: 'mô tả' },
+    ]},
+    sentences: [
+      { text: 'Peter put paper plates beside the piano.', ipa: '/ˈpiːtər pʊt ˈpeɪpər pleɪts bɪˈsaɪd ðə piˈænoʊ/', type: 'voiceless' },
+      { text: 'Ben bought a big blue bag yesterday.', ipa: '/ben bɔːt ə bɪɡ bluː bæɡ ˈjestərdeɪ/', type: 'voiced' },
+      { text: 'Barbara baked bread before breakfast at home.', ipa: '/ˈbɑːrbərə beɪkt bred bɪˈfɔːr ˈbrekfəst ət hoʊm/', type: 'voiced' },
+      { text: 'Bob packed bread and apples before practice.', ipa: '/bɑːb pækt bred ənd ˈæpəlz bɪˈfɔːr ˈpræktɪs/', type: 'mixed' },
+      { text: 'Please bring blue pens for Peter\'s birthday.', ipa: '/pliːz brɪŋ bluː pɛnz fər ˈpiːtərz ˈbɝːθdeɪ/', type: 'mixed' },
+    ]
+  },
+  td: {
+    voiceless: { symbol: '/t/', label: 'KHÔNG RUNG', tip: 'Bật hơi rõ — như tiếng gõ nhẹ', words: [
+      { w: 'time', ipa: '/taɪm/', m: 'thời gian' },
+      { w: 'teacher', ipa: '/ˈtiːtʃər/', m: 'giáo viên' },
+      { w: 'technology', ipa: '/tekˈnɑːlədʒi/', m: 'công nghệ' },
+      { w: 'travel', ipa: '/ˈtrævəl/', m: 'du lịch' },
+      { w: 'topic', ipa: '/ˈtɑːpɪk/', m: 'chủ đề' },
+      { w: 'tradition', ipa: '/trəˈdɪʃən/', m: 'truyền thống' },
+      { w: 'attitude', ipa: '/ˈætətuːd/', m: 'thái độ' },
+      { w: 'entertainment', ipa: '/ˌentərˈteɪnmənt/', m: 'giải trí' },
+      { w: 'important', ipa: '/ɪmˈpɔːrtənt/', m: 'quan trọng' },
+      { w: 'today', ipa: '/təˈdeɪ/', m: 'hôm nay' },
+    ]},
+    voiced: { symbol: '/d/', label: 'RUNG', tip: 'Nhẹ hơn /t/ — cổ họng rung rõ', words: [
+      { w: 'development', ipa: '/dɪˈveləpmənt/', m: 'sự phát triển' },
+      { w: 'different', ipa: '/ˈdɪfərənt/', m: 'khác nhau' },
+      { w: 'decide', ipa: '/dɪˈsaɪd/', m: 'quyết định' },
+      { w: 'daily', ipa: '/ˈdeɪli/', m: 'hằng ngày' },
+      { w: 'degree', ipa: '/dɪˈɡriː/', m: 'bằng cấp' },
+      { w: 'demand', ipa: '/dɪˈmænd/', m: 'nhu cầu' },
+      { w: 'design', ipa: '/dɪˈzaɪn/', m: 'thiết kế' },
+      { w: 'reduce', ipa: '/rɪˈduːs/', m: 'giảm' },
+      { w: 'idea', ipa: '/aɪˈdiːə/', m: 'ý tưởng' },
+      { w: 'standard', ipa: '/ˈstændərd/', m: 'tiêu chuẩn' },
+    ]},
+    sentences: [
+      { text: 'Tom took ten tiny toys to school.', ipa: '/tɑːm tʊk ten ˈtaɪni tɔɪz tə skuːl/', type: 'voiceless' },
+      { text: 'David drew dark dots during dinner today.', ipa: '/ˈdeɪvɪd druː dɑːrk dɑːts ˈdʊrɪŋ ˈdɪnər təˈdeɪ/', type: 'voiced' },
+      { text: 'Tom drove David to the tennis court.', ipa: '/tɑːm droʊv ˈdeɪvɪd tə ðə ˈtenɪs kɔːrt/', type: 'mixed' },
+      { text: 'Ted told Dad about the tiny dog.', ipa: '/ted toʊld dæd əˈbaʊt ðə ˈtaɪni dɔːɡ/', type: 'mixed' },
+    ]
+  },
+  kg: {
+    voiceless: { symbol: '/k/', label: 'KHÔNG RUNG', tip: 'Hơi bật từ phần sau miệng', words: [
+      { w: 'country', ipa: '/ˈkʌntri/', m: 'quốc gia' },
+      { w: 'culture', ipa: '/ˈkʌltʃər/', m: 'văn hóa' },
+      { w: 'community', ipa: '/kəˈmjuːnəti/', m: 'cộng đồng' },
+      { w: 'career', ipa: '/kəˈrɪr/', m: 'sự nghiệp' },
+      { w: 'company', ipa: '/ˈkʌmpəni/', m: 'công ty' },
+      { w: 'local', ipa: '/ˈloʊkəl/', m: 'địa phương' },
+      { w: 'economic', ipa: '/ˌekəˈnɑːmɪk/', m: 'thuộc kinh tế' },
+      { w: 'academic', ipa: '/ˌækəˈdemɪk/', m: 'học thuật' },
+      { w: 'skill', ipa: '/skɪl/', m: 'kỹ năng' },
+      { w: 'communication', ipa: '/kəˌmjuːnɪˈkeɪʃən/', m: 'giao tiếp' },
+    ]},
+    voiced: { symbol: '/g/', label: 'RUNG', tip: 'Rung sâu từ phía sau cổ họng', words: [
+      { w: 'government', ipa: '/ˈɡʌvərnmənt/', m: 'chính phủ' },
+      { w: 'global', ipa: '/ˈɡloʊbəl/', m: 'toàn cầu' },
+      { w: 'group', ipa: '/ɡruːp/', m: 'nhóm' },
+      { w: 'goal', ipa: '/ɡoʊl/', m: 'mục tiêu' },
+      { w: 'growth', ipa: '/ɡroʊθ/', m: 'tăng trưởng' },
+      { w: 'agree', ipa: '/əˈɡriː/', m: 'đồng ý' },
+      { w: 'graduate', ipa: '/ˈɡrædʒuət/', m: 'sinh viên tốt nghiệp' },
+      { w: 'language', ipa: '/ˈlæŋɡwɪdʒ/', m: 'ngôn ngữ' },
+      { w: 'guidance', ipa: '/ˈɡaɪdəns/', m: 'sự hướng dẫn' },
+      { w: 'organize', ipa: '/ˈɔːrɡənaɪz/', m: 'tổ chức' },
+    ]},
+    sentences: [
+      { text: 'Kate cooked crispy cakes in the kitchen.', ipa: '/keɪt kʊkt ˈkrɪspi keɪks ɪn ðə ˈkɪtʃən/', type: 'voiceless' },
+      { text: 'Grace gave Gary green grapes after dinner.', ipa: '/ɡreɪs ɡeɪv ˈɡæri ɡriːn ɡreɪps ˈæftər ˈdɪnər/', type: 'voiced' },
+      { text: 'Kate gave Greg a cold green cake.', ipa: '/keɪt ɡeɪv ɡreɡ ə koʊld ɡriːn keɪk/', type: 'mixed' },
+      { text: 'Grace cooked garlic chicken in the kitchen.', ipa: '/ɡreɪs kʊkt ˈɡɑːrlɪk ˈtʃɪkɪn ɪn ðə ˈkɪtʃən/', type: 'mixed' },
+    ]
+  },
+  fv: {
+    voiceless: { symbol: '/f/', label: 'KHÔNG RUNG', tip: 'Chỉ nghe tiếng gió — răng trên chạm môi dưới', words: [
+      { w: 'family', ipa: '/ˈfæməli/', m: 'gia đình' },
+      { w: 'friend', ipa: '/frend/', m: 'bạn bè' },
+      { w: 'future', ipa: '/ˈfjuːtʃər/', m: 'tương lai' },
+      { w: 'flexible', ipa: '/ˈfleksəbəl/', m: 'linh hoạt' },
+      { w: 'food', ipa: '/fuːd/', m: 'thức ăn' },
+      { w: 'famous', ipa: '/ˈfeɪməs/', m: 'nổi tiếng' },
+      { w: 'effective', ipa: '/ɪˈfektɪv/', m: 'hiệu quả' },
+      { w: 'difficult', ipa: '/ˈdɪfɪkəlt/', m: 'khó khăn' },
+      { w: 'information', ipa: '/ˌɪnfərˈmeɪʃən/', m: 'thông tin' },
+      { w: 'benefit', ipa: '/ˈbenəfɪt/', m: 'lợi ích' },
+    ]},
+    voiced: { symbol: '/v/', label: 'RUNG', tip: 'Cùng vị trí /f/ nhưng thêm rung cổ — không phải "vờ"', words: [
+      { w: 'very', ipa: '/ˈveri/', m: 'rất' },
+      { w: 'value', ipa: '/ˈvæljuː/', m: 'giá trị' },
+      { w: 'environment', ipa: '/ɪnˈvaɪrənmənt/', m: 'môi trường' },
+      { w: 'available', ipa: '/əˈveɪləbəl/', m: 'có sẵn' },
+      { w: 'improve', ipa: '/ɪmˈpruːv/', m: 'cải thiện' },
+      { w: 'develop', ipa: '/dɪˈveləp/', m: 'phát triển' },
+      { w: 'travel', ipa: '/ˈtrævəl/', m: 'du lịch' },
+      { w: 'view', ipa: '/vjuː/', m: 'quan điểm' },
+      { w: 'advice', ipa: '/ədˈvaɪs/', m: 'lời khuyên' },
+      { w: 'convenient', ipa: '/kənˈviːniənt/', m: 'thuận tiện' },
+    ]},
+    sentences: [
+      { text: 'Five friends found fresh fruit for breakfast.', ipa: '/faɪv frendz faʊnd freʃ fruːt fər ˈbrekfəst/', type: 'voiceless' },
+      { text: 'Victor visited Venice during his summer vacation.', ipa: '/ˈvɪktər ˈvɪzɪtɪd ˈvenɪs ˈdʊrɪŋ hɪz ˈsʌmər veɪˈkeɪʃən/', type: 'voiced' },
+      { text: 'Vera found five funny videos for Victor.', ipa: '/ˈvɪrə faʊnd faɪv ˈfʌni ˈvɪdioʊz fər ˈvɪktər/', type: 'mixed' },
+      { text: 'Five visitors saved fresh flowers for Fiona.', ipa: '/faɪv ˈvɪzɪtərz seɪvd freʃ ˈflaʊərz fər fiˈoʊnə/', type: 'mixed' },
+    ]
+  },
+  thd: {
+    voiceless: { symbol: '/θ/', label: 'KHÔNG RUNG', tip: 'Lưỡi ra giữa răng — chỉ thổi hơi', words: [
+      { w: 'think', ipa: '/θɪŋk/', m: 'nghĩ' },
+      { w: 'thought', ipa: '/θɔːt/', m: 'suy nghĩ' },
+      { w: 'theory', ipa: '/ˈθɪri/', m: 'lý thuyết' },
+      { w: 'theme', ipa: '/θiːm/', m: 'chủ đề' },
+      { w: 'method', ipa: '/ˈmeθəd/', m: 'phương pháp' },
+      { w: 'health', ipa: '/helθ/', m: 'sức khỏe' },
+      { w: 'healthy', ipa: '/ˈhelθi/', m: 'khỏe mạnh' },
+      { w: 'growth', ipa: '/ɡroʊθ/', m: 'tăng trưởng' },
+      { w: 'something', ipa: '/ˈsʌmθɪŋ/', m: 'điều gì đó' },
+      { w: 'through', ipa: '/θruː/', m: 'xuyên qua' },
+    ]},
+    voiced: { symbol: '/ð/', label: 'RUNG', tip: 'Lưỡi ra giữa răng + rung cổ — không phải "dờ"', words: [
+      { w: 'this', ipa: '/ðɪs/', m: 'cái này' },
+      { w: 'that', ipa: '/ðæt/', m: 'cái kia' },
+      { w: 'these', ipa: '/ðiːz/', m: 'những cái này' },
+      { w: 'those', ipa: '/ðoʊz/', m: 'những cái kia' },
+      { w: 'they', ipa: '/ðeɪ/', m: 'họ' },
+      { w: 'their', ipa: '/ðer/', m: 'của họ' },
+      { w: 'there', ipa: '/ðer/', m: 'ở đó' },
+      { w: 'other', ipa: '/ˈʌðər/', m: 'khác' },
+      { w: 'another', ipa: '/əˈnʌðər/', m: 'một cái khác' },
+      { w: 'together', ipa: '/təˈɡeðər/', m: 'cùng nhau' },
+    ]},
+    sentences: [
+      { text: 'Three thin thieves thanked Theo very quietly.', ipa: '/θriː θɪn θiːvz θæŋkt ˈθiːoʊ ˈveri ˈkwaɪətli/', type: 'voiceless' },
+      { text: 'They saw their mother there this morning.', ipa: '/ðeɪ sɔː ðer ˈmʌðər ðer ðɪs ˈmɔːrnɪŋ/', type: 'voiced' },
+      { text: 'They think this theory is very useful.', ipa: '/ðeɪ θɪŋk ðɪs ˈθɪri ɪz ˈveri ˈjuːsfəl/', type: 'mixed' },
+      { text: 'Theo thanked them for those three things.', ipa: '/ˈθiːoʊ θæŋkt ðem fər ðoʊz θriː θɪŋz/', type: 'mixed' },
+    ]
+  },
+  sz: {
+    voiceless: { symbol: '/s/', label: 'KHÔNG RUNG', tip: 'Như tiếng rắn /ssss/ — chỉ có hơi', words: [
+      { w: 'society', ipa: '/səˈsaɪəti/', m: 'xã hội' },
+      { w: 'student', ipa: '/ˈstuːdənt/', m: 'học sinh' },
+      { w: 'study', ipa: '/ˈstʌdi/', m: 'học tập' },
+      { w: 'city', ipa: '/ˈsɪti/', m: 'thành phố' },
+      { w: 'service', ipa: '/ˈsɝːvɪs/', m: 'dịch vụ' },
+      { w: 'success', ipa: '/səkˈses/', m: 'thành công' },
+      { w: 'system', ipa: '/ˈsɪstəm/', m: 'hệ thống' },
+      { w: 'personal', ipa: '/ˈpɝːrsənəl/', m: 'cá nhân' },
+      { w: 'necessary', ipa: '/ˈnesəseri/', m: 'cần thiết' },
+      { w: 'serious', ipa: '/ˈsɪriəs/', m: 'nghiêm trọng' },
+    ]},
+    voiced: { symbol: '/z/', label: 'RUNG', tip: 'Như tiếng ong /zzzz/ — cổ họng rung rõ', words: [
+      { w: 'reason', ipa: '/ˈriːzən/', m: 'lý do' },
+      { w: 'because', ipa: '/bɪˈkɔːz/', m: 'bởi vì' },
+      { w: 'easy', ipa: '/ˈiːzi/', m: 'dễ' },
+      { w: 'busy', ipa: '/ˈbɪzi/', m: 'bận rộn' },
+      { w: 'result', ipa: '/rɪˈzʌlt/', m: 'kết quả' },
+      { w: 'visit', ipa: '/ˈvɪzɪt/', m: 'thăm' },
+      { w: 'music', ipa: '/ˈmjuːzɪk/', m: 'âm nhạc' },
+      { w: 'use', ipa: '/juːz/', m: 'sử dụng' },
+      { w: 'present', ipa: '/prɪˈzent/', m: 'trình bày' },
+      { w: 'choose', ipa: '/tʃuːz/', m: 'chọn' },
+    ]},
+    sentences: [
+      { text: 'Sam sold six silver spoons this morning.', ipa: '/sæm soʊld sɪks ˈsɪlvər spuːnz ðɪs ˈmɔːrnɪŋ/', type: 'voiceless' },
+      { text: 'Zero zebras crossed the zoo zone today.', ipa: '/ˈzɪroʊ ˈziːbrəz krɔːst ðə zuː zoʊn təˈdeɪ/', type: 'voiced' },
+      { text: 'Zoe sees six roses near the zoo.', ipa: '/ˈzoʊi siːz sɪks ˈroʊzɪz nɪr ðə zuː/', type: 'mixed' },
+      { text: 'Busy bees buzz beside soft yellow sunflowers.', ipa: '/ˈbɪzi biːz bʌz bɪˈsaɪd sɔːft ˈjeloʊ ˈsʌnˌflaʊərz/', type: 'mixed' },
+    ]
+  },
+  shzh: {
+    voiceless: { symbol: '/ʃ/', label: 'KHÔNG RUNG', tip: '"Shhh" — môi tròn, lưỡi nâng gần vòm', words: [
+      { w: 'should', ipa: '/ʃʊd/', m: 'nên' },
+      { w: 'share', ipa: '/ʃer/', m: 'chia sẻ' },
+      { w: 'social', ipa: '/ˈsoʊʃəl/', m: 'xã hội' },
+      { w: 'education', ipa: '/ˌedʒuˈkeɪʃən/', m: 'giáo dục' },
+      { w: 'information', ipa: '/ˌɪnfərˈmeɪʃən/', m: 'thông tin' },
+      { w: 'solution', ipa: '/səˈluːʃən/', m: 'giải pháp' },
+      { w: 'pressure', ipa: '/ˈpreʃər/', m: 'áp lực' },
+      { w: 'issue', ipa: '/ˈɪʃuː/', m: 'vấn đề' },
+      { w: 'relationship', ipa: '/rɪˈleɪʃənʃɪp/', m: 'mối quan hệ' },
+      { w: 'pollution', ipa: '/pəˈluːʃən/', m: 'ô nhiễm' },
+    ]},
+    voiced: { symbol: '/ʒ/', label: 'RUNG', tip: 'Như âm giữa "television" — cổ họng rung', words: [
+      { w: 'usually', ipa: '/ˈjuːʒuəli/', m: 'thường xuyên' },
+      { w: 'visual', ipa: '/ˈvɪʒuəl/', m: 'hình ảnh' },
+      { w: 'vision', ipa: '/ˈvɪʒən/', m: 'tầm nhìn' },
+      { w: 'decision', ipa: '/dɪˈsɪʒən/', m: 'quyết định' },
+      { w: 'measure', ipa: '/ˈmeʒər/', m: 'đo lường' },
+      { w: 'pleasure', ipa: '/ˈpleʒər/', m: 'niềm vui' },
+      { w: 'leisure', ipa: '/ˈliːʒər/', m: 'thời gian rảnh' },
+      { w: 'occasion', ipa: '/əˈkeɪʒən/', m: 'dịp' },
+      { w: 'casual', ipa: '/ˈkæʒuəl/', m: 'thoải mái' },
+      { w: 'television', ipa: '/ˈteləvɪʒən/', m: 'ti vi' },
+    ]},
+    sentences: [
+      { text: 'She washed shiny shoes after school today.', ipa: '/ʃiː wɑːʃt ˈʃaɪni ʃuːz ˈæftər skuːl təˈdeɪ/', type: 'voiceless' },
+      { text: 'We measured beige fabric in the garage.', ipa: '/wiː ˈmeʒərd beɪʒ ˈfæbrɪk ɪn ðə ɡəˈrɑːʒ/', type: 'voiced' },
+      { text: 'She measured shiny beige shoes in the shop.', ipa: '/ʃiː ˈmeʒərd ˈʃaɪni beɪʒ ʃuːz ɪn ðə ʃɑːp/', type: 'mixed' },
+      { text: 'Shawn usually washes the garage shelves carefully.', ipa: '/ʃɔːn ˈjuːʒuəli ˈwɑːʃɪz ðə ɡəˈrɑːʒ ʃelvz ˈkerfəli/', type: 'mixed' },
+    ]
+  },
+  ch: {
+    voiceless: { symbol: '/tʃ/', label: 'KHÔNG RUNG', tip: 'Chặn như /t/ rồi xì ra /ʃ/ — không rung cổ', words: [
+      { w: 'change', ipa: '/tʃeɪndʒ/', m: 'thay đổi' },
+      { w: 'choice', ipa: '/tʃɔɪs/', m: 'sự lựa chọn' },
+      { w: 'children', ipa: '/ˈtʃɪldrən/', m: 'trẻ em' },
+      { w: 'culture', ipa: '/ˈkʌltʃər/', m: 'văn hóa' },
+      { w: 'future', ipa: '/ˈfjuːtʃər/', m: 'tương lai' },
+      { w: 'teacher', ipa: '/ˈtiːtʃər/', m: 'giáo viên' },
+      { w: 'chance', ipa: '/tʃæns/', m: 'cơ hội' },
+      { w: 'challenge', ipa: '/ˈtʃælɪndʒ/', m: 'thử thách' },
+      { w: 'achieve', ipa: '/əˈtʃiːv/', m: 'đạt được' },
+      { w: 'question', ipa: '/ˈkwestʃən/', m: 'câu hỏi' },
+    ]},
+    voiced: { symbol: '/dʒ/', label: 'RUNG', tip: 'Chặn như /d/ rồi xì ra /ʒ/ + rung cổ', words: [
+      { w: 'job', ipa: '/dʒɑːb/', m: 'công việc' },
+      { w: 'just', ipa: '/dʒʌst/', m: 'chỉ / vừa mới' },
+      { w: 'general', ipa: '/ˈdʒenərəl/', m: 'chung' },
+      { w: 'education', ipa: '/ˌedʒuˈkeɪʃən/', m: 'giáo dục' },
+      { w: 'language', ipa: '/ˈlæŋɡwɪdʒ/', m: 'ngôn ngữ' },
+      { w: 'knowledge', ipa: '/ˈnɑːlɪdʒ/', m: 'kiến thức' },
+      { w: 'advantage', ipa: '/ədˈvæntɪdʒ/', m: 'lợi thế' },
+      { w: 'energy', ipa: '/ˈenərdʒi/', m: 'năng lượng' },
+      { w: 'major', ipa: '/ˈmeɪdʒər/', m: 'chuyên ngành' },
+      { w: 'change', ipa: '/tʃeɪndʒ/', m: 'thay đổi' },
+    ]},
+    sentences: [
+      { text: 'Charlie chose cheap cheese for lunch today.', ipa: '/ˈtʃɑːrli tʃoʊz tʃiːp tʃiːz fər lʌntʃ təˈdeɪ/', type: 'voiceless' },
+      { text: 'Jackie judged George\'s joke very gently today.', ipa: '/ˈdʒæki dʒʌdʒd dʒɔːrdʒɪz dʒoʊk ˈveri ˈdʒentli təˈdeɪ/', type: 'voiced' },
+      { text: 'Jack chose cheap jeans for church today.', ipa: '/dʒæk tʃoʊz tʃiːp dʒiːnz fər tʃɝːtʃ təˈdeɪ/', type: 'mixed' },
+      { text: 'Children joined Jim near the kitchen bench.', ipa: '/ˈtʃɪldrən dʒɔɪnd dʒɪm nɪr ðə ˈkɪtʃən bentʃ/', type: 'mixed' },
+    ]
+  }
+};
+
+// =====================
+// TTS ENGINE
+// =====================
+let currentUtterance = null;
+let currentBtn = null;
+let speechMode = 'natural';
+
+function setSpeechMode(mode, btn) {
+  speechMode = mode;
+  document.querySelectorAll('.speech-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function clearFinalText(word) {
+  // TTS sometimes swallows final stop sounds like /k/, /p/, /t/.
+  // Reading the word before a vowel makes the final consonant easier to hear.
+  return `${word}. ${word} again.`;
+}
+
+function speakWord(word, btn) {
+  const text = speechMode === 'clearFinal' ? clearFinalText(word) : word;
+  speak(text, btn, word);
+}
+
+function speak(text, btn, displayText) {
+  if (!('speechSynthesis' in window)) {
+    showBar('Trình duyệt không hỗ trợ TTS');
+    return;
+  }
+
+  // Stop if same button
+  if (currentBtn === btn && window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    if (currentBtn) currentBtn.classList.remove('playing');
+    currentBtn = null;
+    hideBar();
+    return;
+  }
+
+  // Stop previous
+  window.speechSynthesis.cancel();
+  if (currentBtn) currentBtn.classList.remove('playing');
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = speechMode === 'clearFinal' ? 0.72 : 0.85;
+  utter.pitch = 1;
+
+  // Try to pick a native English voice
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang.startsWith('en') && v.localService);
+  if (enVoice) utter.voice = enVoice;
+
+  utter.onstart = () => {
+    currentBtn = btn;
+    btn.classList.add('playing');
+    btn.textContent = '■';
+    const msg = displayText || text;
+    showBar(msg.length > 40 ? msg.substring(0, 40) + '…' : msg);
+  };
+
+  utter.onend = () => {
+    btn.classList.remove('playing');
+    btn.textContent = '▶';
+    currentBtn = null;
+    hideBar();
+  };
+
+  utter.onerror = () => {
+    btn.classList.remove('playing');
+    btn.textContent = '▶';
+    currentBtn = null;
+    hideBar();
+  };
+
+  currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+function showBar(msg) {
+  const bar = document.getElementById('tts-bar');
+  document.getElementById('tts-text').textContent = msg;
+  bar.classList.add('visible');
+}
+
+function hideBar() {
+  document.getElementById('tts-bar').classList.remove('visible');
+}
+
+// Preload voices
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+// =====================
+// TABS
+// =====================
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// =====================
+// THEORY
+// =====================
+function toggleSection(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+function openSection(id) {
+  switchTab('theory', document.querySelectorAll('.tab-btn')[0]);
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    el.classList.add('open');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// =====================
+// PRACTICE
+// =====================
+let currentPair = 'pb';
+
+function selectPair(pairKey, btn) {
+  document.querySelectorAll('.pair-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  currentPair = pairKey;
+  renderPractice(pairKey);
+}
+
+function renderPractice(pairKey) {
+  const data = pairData[pairKey];
+  if (!data) return;
+
+  const typeLabel = { voiceless: 'Không rung', voiced: 'Rung', mixed: 'Trộn hai âm' };
+  const typeCls = { voiceless: 'type-voiceless', voiced: 'type-voiced', mixed: 'type-mixed' };
+
+  const wordsVoiceless = data.voiceless.words.map((w, i) => `
+    <div class="word-item">
+      <button class="play-btn" onclick="speakWord('${w.w}', this)" title="Phát âm: ${w.w}">▶</button>
+      <div class="word-text">
+        <div class="word-english">${w.w}</div>
+        <div class="word-ipa">${w.ipa}</div>
+      </div>
+      <div class="word-meaning">${w.m}</div>
+    </div>
+  `).join('');
+
+  const wordsVoiced = data.voiced.words.map((w, i) => `
+    <div class="word-item">
+      <button class="play-btn" onclick="speakWord('${w.w}', this)" title="Phát âm: ${w.w}">▶</button>
+      <div class="word-text">
+        <div class="word-english">${w.w}</div>
+        <div class="word-ipa">${w.ipa}</div>
+      </div>
+      <div class="word-meaning">${w.m}</div>
+    </div>
+  `).join('');
+
+  const sentences = data.sentences.map(s => `
+    <div class="sentence-card">
+      <button class="sentence-play-btn" onclick="speak('${s.text.replace(/'/g, "\\'")}', this)" title="Nghe câu">▶</button>
+      <div class="sentence-content">
+        <div class="sentence-english">${s.text}</div>
+        <div class="sentence-ipa">${s.ipa}</div>
+      </div>
+      <span class="sentence-type ${typeCls[s.type]}">${typeLabel[s.type]}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('practice-content').innerHTML = `
+    <div class="practice-columns">
+      <div class="practice-col voiceless">
+        <div class="practice-col-header">
+          <div class="col-symbol">${data.voiceless.symbol}</div>
+          <div>
+            <div class="col-label">${data.voiceless.label}</div>
+            <div class="col-tip">${data.voiceless.tip}</div>
+          </div>
+        </div>
+        <div class="word-list">${wordsVoiceless}</div>
+      </div>
+      <div class="practice-col voiced">
+        <div class="practice-col-header">
+          <div class="col-symbol">${data.voiced.symbol}</div>
+          <div>
+            <div class="col-label">${data.voiced.label}</div>
+            <div class="col-tip">${data.voiced.tip}</div>
+          </div>
+        </div>
+        <div class="word-list">${wordsVoiced}</div>
+      </div>
+    </div>
+
+    <div class="sentence-section">
+      <div class="sentence-section-title">Câu luyện đọc</div>
+      <div class="sentence-grid">${sentences}</div>
+    </div>
+  `;
+}
+
+// Init practice with first pair
+renderPractice('pb');
+</script>
+</body>
+</html>
